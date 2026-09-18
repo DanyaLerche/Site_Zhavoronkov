@@ -1,0 +1,122 @@
+.Content {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #ccc;
+  box-shadow: 0 1px 3px #aaa;
+}
+
+.tractor div, .sun, .sun div, .cloud, .grass {
+  position: absolute;
+}
+
+/* Солнечные дуги. */
+.sun { left: 6px; top: 6px; }
+.sun div {
+  border-right: 4px solid #ffbd16;
+  border-bottom: 4px solid #ffbd16;
+  border-radius: 0 0 100% 0;
+}
+.sun div:nth-child(1) { width: 4px; height: 4px; }
+.sun div:nth-child(2) { width: 15px; height: 15px; }
+.sun div:nth-child(3) { width: 26px; height: 26px; }
+.sun div:nth-child(4) { width: 37px; height: 37px; }
+.sun div:nth-child(5) { width: 48px; height: 48px; }
+
+/* Облака вдоль верхнего края. */
+.cloud {
+  top: 6px;
+  background: radial-gradient(at 30% 15%, white, #5595f2);
+  border-radius: 0 0 50% 50%;
+}
+.first { left: 83px; width: 60px; height: 24px; }
+.second { left: 119px; width: 54px; height: 18px; }
+.third { left: 156px; width: 37px; height: 14px; }
+
+.cabin {
+  left: 58px; top: 80px;
+  width: 32px; height: 43px;
+  border-left: 6px solid #f5b51b;
+  border-right: 6px solid #f5b51b;
+}
+.roof {
+  left: 50px; top: 69px;
+  width: 59px; height: 12px;
+  background: #e99306;
+}
+.roof:after {
+  content: "";
+  position: absolute;
+  right: -9px;
+  border-top: 12px solid #e99306;
+  border-right: 9px solid transparent;
+}
+.seat {
+  left: 65px; top: 92px;
+  width: 18px; height: 22px;
+  border-left: 6px solid #d83c22;
+  border-bottom: 6px solid #d83c22;
+  border-radius: 0 0 0 25px;
+}
+.pipe {
+  left: 124px; top: 69px;
+  width: 12px; height: 38px;
+  background: linear-gradient(90deg, #f9ce77, #d68a06, #ffe7b3);
+}
+.smoke {
+  border: 2px solid #69b7d3;
+  border-radius: 50%;
+  background: #c3e9ef;
+}
+.one { left: 127px; top: 58px; width: 7px; height: 7px; }
+.two { left: 130px; top: 39px; width: 9px; height: 9px; }
+.three { left: 145px; top: 32px; width: 9px; height: 9px; }
+
+.chassis {
+  left: 87px; top: 135px;
+  width: 52px; height: 19px;
+  background: linear-gradient(#ad8d69, #eee5d7, #ad8d69);
+}
+.hood, .body { left: 87px; width: 56px; height: 14px; }
+.hood { top: 107px; background: #9bce87; }
+.body { top: 121px; background: #77af60; }
+.hood:after, .body:after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  border-right: 8px solid transparent;
+}
+.hood:after { border-bottom: 14px solid #9bce87; }
+.body:after { border-top: 14px solid #77af60; }
+
+.wheel {
+  box-sizing: border-box;
+  border: 8px solid #795b3f;
+  border-radius: 50%;
+  background: #e7d8a1;
+}
+.big { left: 44px; top: 112px; width: 56px; height: 56px; }
+.small { left: 123px; top: 133px; width: 35px; height: 35px; border-width: 5px; }
+.wheel:after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 6px; height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: #d72c32;
+}
+.small:after { width: 4px; height: 4px; margin: -2px; }
+
+.grass {
+  left: 6px; bottom: 6px;
+  width: 186px; height: 26px;
+  display: flex;
+}
+.grass div {
+  flex: 1;
+  background: linear-gradient(90deg, #f0fbcf, #8ac51e);
+}
