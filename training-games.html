@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Обучающие партии — Шахматюги</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <script src="assets/data/training.js?v=2" defer></script>
+  <script src="assets/js/training.js?v=9" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержимому</a>
+  <header>
+    <div class="header-row">
+      <p class="site-name" tabindex="-1"><span class="css-logo" aria-hidden="true"><span class="logo-crown"></span></span>Шахматюги</p>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span class="burger-icon" aria-hidden="true"></span>Меню</button>
+    </div>
+    <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="news.html">Новости</a>
+      <a href="tournaments.html">Турниры</a>
+      <a href="training.html" aria-current="location">Обучение</a>
+      <a href="tasks.html">Задания</a>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <a href="training.html">К разделу «Обучение»</a>
+    <h1>Обучающие партии</h1>
+    <p>Выберите партию. Используйте кнопки плеера или нажимайте на ходы в нотации, чтобы просмотреть нужный момент.</p>
+    <div class="training-controls">
+      <label for="game-select">Партия</label>
+      <select id="game-select">
+        <option value="1">Вариант Найдорфа: использование позиционного перевеса</option>
+        <option value="2">Карлсен в сеансе: наказание за открытого короля</option>
+        <option value="3">Карлсен: активная игра в эндшпиле против одного из ведущих шахматистов России</option>
+      </select>
+    </div>
+    <section id="game-view" data-training="games" aria-labelledby="game-heading">
+      <h2 id="game-heading">Вариант Найдорфа: использование позиционного перевеса</h2>
+      <p id="game-description">Шалапугин — Жаворонков (2018): демонстрация типичных идей варианта Найдорфа и плавное превращение позиционного преимущества в материальное.</p>
+      <p id="game-note">Проследите, как чёрные используют активность фигур и переходят в выигранное пешечное окончание. Обратите внимание на размены ладей в конце партии.</p>
+      <div class="game-player-window">
+      <iframe id="game-board" class="lichess-frame" src="https://lichess.org/embed/game/7b07Aje1?theme=brown&amp;bg=light" title="Просмотр партии: Шалапугин — Жаворонков" loading="lazy" allowfullscreen></iframe>
+      </div>
+      <p class="board-links"><a id="game-external" href="https://lichess.org/7b07Aje1" target="_blank" rel="noopener noreferrer">Открыть партию на Lichess</a> · <a id="game-download" href="assets/data/games/game1.pgn" download>Скачать PGN</a></p>
+    </section>
+    <noscript><p>Для переключения партий включите JavaScript. Можно скачать все записи: <a href="assets/data/games/game1.pgn">партия 1</a>, <a href="assets/data/games/game2.pgn">партия 2</a>, <a href="assets/data/games/game3.pgn">партия 3</a>.</p></noscript>
+  </main>
+  <footer>Шахматюги · Учебный проект</footer>
+  <a class="back-to-top" href="#page-top" aria-label="Вернуться в начало страницы">Наверх</a>
+</body>
+</html>

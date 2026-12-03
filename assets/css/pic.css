@@ -13,7 +13,6 @@
   position: absolute;
 }
 
-/* Солнечные дуги. */
 .sun { left: 6px; top: 6px; }
 .sun div {
   border-right: 4px solid #ffbd16;
@@ -26,7 +25,6 @@
 .sun div:nth-child(4) { width: 37px; height: 37px; }
 .sun div:nth-child(5) { width: 48px; height: 48px; }
 
-/* Облака вдоль верхнего края. */
 .cloud {
   top: 6px;
   background: radial-gradient(at 30% 15%, white, #5595f2);
@@ -67,6 +65,7 @@
   background: linear-gradient(90deg, #f9ce77, #d68a06, #ffe7b3);
 }
 .smoke {
+  transform: scale(1.5);
   border: 2px solid #69b7d3;
   border-radius: 50%;
   background: #c3e9ef;

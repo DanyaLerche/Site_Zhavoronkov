@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Задание 3. Flexbox-ролик — Шахматюги</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/flexbox.css?v=2">
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержимому</a>
+  <header>
+    <div class="header-row">
+      <p class="site-name" tabindex="-1"><span class="css-logo" aria-hidden="true"><span class="logo-crown"></span></span>Шахматюги</p>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span class="burger-icon" aria-hidden="true"></span>Меню</button>
+    </div>
+    <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="news.html">Новости</a>
+      <a href="tournaments.html">Турниры</a>
+      <a href="training.html">Обучение</a>
+      <a href="tasks.html" aria-current="location">Задания</a>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <h1>Задание 3. Flexbox-ролик</h1>
+    <div class="flex-scene" role="group" tabindex="0" aria-label="Анимация: мальчик ищет мяч, затем падает, увидев кирпич">
+      <span class="scene-text scene-text-hover">Где мяч?</span>
+      <span class="scene-text scene-text-final">Это кирпич!</span>
+      <img class="scene-boy scene-boy-first" src="assets/images/flexbox-var2/boy1.png" alt="">
+      <img class="scene-boy scene-boy-search" src="assets/images/flexbox-var2/boy2.png" alt="">
+      <img class="scene-boy scene-boy-fall" src="assets/images/flexbox-var2/boy3.png" alt="">
+      <button class="scene-object scene-ball" type="button" aria-label="Мяч: показать финал">
+        <img class="object-art" src="assets/images/flexbox-var2/ball.png" alt="">
+      </button>
+      <button class="scene-object scene-brick" type="button" aria-label="Кирпич: показать финал">
+        <span class="object-art brick-art" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p>Наведите указатель на сцену, затем нажмите и удерживайте мяч или кирпич. С клавиатуры: перейдите к сцене и объекту клавишей Tab, затем удерживайте пробел.</p>
+    <p>Выполнил Жаворонков Д.П., студент 3 группы.</p>
+    <a href="tasks.html">К списку заданий</a>
+  </main>
+  <footer>Шахматюги · Учебный проект</footer>
+  <a class="back-to-top" href="#page-top" aria-label="Вернуться в начало страницы">Наверх</a>
+</body>
+</html>

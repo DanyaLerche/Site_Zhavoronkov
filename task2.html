@@ -2,22 +2,30 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <link rel="stylesheet" href="style.css">
-  <title>2. Рисунок CSS. 2026.</title>
-  <link rel="stylesheet" href="pic.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <title>Задание 2. Рисунок CSS — Шахматюги</title>
+  <link rel="stylesheet" href="assets/css/pic.css">
+  <script src="assets/js/site.js" defer></script>
 </head>
-<body>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержимому</a>
   <header>
-    <p class="site-name">♞ Шахматы</p>
-    <nav>
+    <div class="header-row">
+      <p class="site-name" tabindex="-1"><span class="css-logo" aria-hidden="true"><span class="logo-crown"></span></span>Шахматюги</p>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span class="burger-icon" aria-hidden="true"></span>Меню</button>
+    </div>
+    <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
       <a href="index.html">Главная</a>
       <a href="news.html">Новости</a>
-      <a href="task2.html">Задание 2</a>
+      <a href="tournaments.html">Турниры</a>
+      <a href="training.html">Обучение</a>
+      <a href="tasks.html" aria-current="location">Задания</a>
     </nav>
   </header>
-  <main>
-    <h1>2. Рисунок CSS. 2026.</h1>
-  <div class="Content">
+  <main id="main-content" tabindex="-1">
+    <h1>Задание 2. Рисунок CSS</h1>
+  <div class="Content" role="img" aria-label="Рисунок средствами CSS: трактор на траве, солнце и облака">
     <div class="sun">
       <div></div><div></div><div></div><div></div><div></div>
     </div>
@@ -44,8 +52,9 @@
     </div>
   </div>
     <p>Выполнил Жаворонков Д.П., студент 3 группы.</p>
-    <a href="index.html">← На главную</a>
+    <a href="tasks.html">К списку заданий</a>
   </main>
-  <footer>Сайт о шахматах · Учебный проект</footer>
+  <footer>Шахматюги · Учебный проект</footer>
+  <a class="back-to-top" href="#page-top" aria-label="Вернуться в начало страницы">Наверх</a>
 </body>
 </html>

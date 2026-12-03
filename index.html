@@ -2,32 +2,74 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <link rel="stylesheet" href="style.css">
-  <title>Шахматы — главная</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="assets/css/style.css?v=landing-3">
+  <title>Шахматюги — главная</title>
+  <script src="assets/js/site.js" defer></script>
 </head>
-<body>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержимому</a>
   <header>
-    <p class="site-name">♞ Шахматы</p>
-    <nav>
-      <a href="index.html">Главная</a>
+    <div class="header-row">
+      <p class="site-name" tabindex="-1"><span class="css-logo" aria-hidden="true"><span class="logo-crown"></span></span>Шахматюги</p>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span class="burger-icon" aria-hidden="true"></span>Меню</button>
+    </div>
+    <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+      <a href="index.html" aria-current="page">Главная</a>
       <a href="news.html">Новости</a>
-      <a href="task2.html">Задание 2</a>
+      <a href="tournaments.html">Турниры</a>
+      <a href="training.html">Обучение</a>
+      <a href="tasks.html">Задания</a>
     </nav>
   </header>
-  <main>
-    <h1>Сайт о шахматах</h1>
-    <p>Шахматы — игра, в которой важны логика, внимание и умение продумывать ходы.
-      Этот сайт посвящён шахматам и успехам команды Политеха.</p>
-    <section>
-      <h2>Новости команды</h2>
-      <p>Сборная Политеха победила на первенстве города Санкт-Петербурга.</p>
-      <a href="news.html">Посмотреть фотографию и новость →</a>
+  <main class="home-page" id="main-content" tabindex="-1">
+    <div class="home-intro">
+      <div>
+        <h1>Шахматюги</h1>
+        <p>Новости шахматного клуба Политеха, турниры, обучающие партии и задачи. В коротком видео рассказываю, что можно найти на сайте.</p>
+      </div>
+      <div class="welcome-video">
+        <video controls playsinline preload="metadata" poster="assets/images/welcome-poster.jpg" aria-label="Приветствие Данила: что можно найти на сайте «Шахматюги»">
+          <source src="assets/video/welcome.mp4" type="video/mp4">
+          <a href="assets/video/welcome.mp4">Скачать видеообращение</a>
+        </video>
+      </div>
+    </div>
+    <section aria-labelledby="home-news-heading">
+      <h2 id="home-news-heading">Что нового</h2>
+      <div class="home-news-grid">
+        <article>
+          <a class="home-photo-link" href="news.html#karmanova-wgm" aria-label="Читать новость об Ольге Кармановой"><img src="assets/images/karmanova-tournament.jpg" width="640" height="426" loading="lazy" alt="Ольга Карманова во время шахматной партии"></a>
+          <h3>Ольга Карманова — международный гроссмейстер</h3>
+          <p>Шахматистке Политеха присвоено высшее женское звание FIDE. Поздравляем Ольгу!</p>
+          <p><a href="news.html#karmanova-wgm">Читать новость</a></p>
+          <p class="home-photo-credit">Фото: Шахматный клуб им. М.М.Ботвинника СПбПУ.</p>
+        </article>
+        <article>
+          <a class="home-photo-link" href="news.html#world-championship-2026" aria-label="Читать обзор матча Синдарова и Гукеша"><img src="assets/images/sindarov-2024.jpg" width="1200" height="801" loading="lazy" alt="Жавохир Синдаров на шахматной Олимпиаде 2024 года"></a>
+          <h3>Синдаров — Гукеш: за шахматной короной</h3>
+          <p>Участники, правила и борьба за доской — в обзоре матча по итогам седьмой партии.</p>
+          <p><a href="news.html#world-championship-2026">Читать обзор</a></p>
+          <p class="home-photo-credit">Фото: MiroJP, <a href="https://commons.wikimedia.org/wiki/File:Javokhir_Sindarov.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · кадрировано.</p>
+        </article>
+      </div>
+      <a href="news.html">Все новости</a>
     </section>
-    <section>
+    <section aria-labelledby="home-learn-heading">
+      <h2 id="home-learn-heading">За доску</h2>
+      <div class="home-learning-grid">
+        <div><h3>Разобрать партию</h3><p>Найдорф, атака на короля и эндшпиль. Листай ходы и следи за планами игроков.</p><a href="training-games.html">Смотреть партии</a></div>
+        <div><h3>Найти лучший ход</h3><p>Матовые комбинации, тактика и цугцванг. Подумай над позицией, затем сравни решение.</p><a href="training-puzzles.html">Решать задачи</a></div>
+      </div>
+      <a href="tournaments.html">Посмотреть турниры</a>
+    </section>
+    <section class="home-coursework">
       <h2>Учебные задания</h2>
-      <a href="task2.html">2. Рисунок CSS. 2026. →</a>
+      <p>Мои работы по вёрстке: рисунок CSS, Flexbox-анимация и DOM-тест.</p>
+      <a href="tasks.html">Открыть задания</a>
     </section>
   </main>
-  <footer>Сайт о шахматах · Учебный проект</footer>
+  <footer>Шахматюги · Учебный проект</footer>
+  <a class="back-to-top" href="#page-top" aria-label="Вернуться в начало страницы">Наверх</a>
 </body>
 </html>

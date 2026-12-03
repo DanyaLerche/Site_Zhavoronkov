@@ -1,0 +1,125 @@
+.flex-scene {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 200px;
+  height: 200px;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  user-select: none;
+  background: linear-gradient(180deg, #fff 0%, #e5f1e5 30%, #388d26 100%);
+  border: 1px solid #777;
+  box-sizing: border-box;
+}
+
+.flex-scene:focus-visible { outline: 3px solid #6b5129; outline-offset: 3px; }
+.flex-scene img { position: absolute; width: auto; max-width: none; pointer-events: auto; }
+.scene-boy { bottom: 4px; height: 145px; }
+.scene-boy-first { left: 44px; }
+.scene-boy-search, .scene-boy-fall { opacity: 0; }
+.scene-boy-search { left: 44px; }
+.scene-boy-fall { left: 4px; bottom: 14px; height: 118px; }
+.scene-text {
+  position: absolute;
+  z-index: 4;
+  top: 9px;
+  left: 0;
+  width: 100%;
+  color: #172113;
+  font: 22px/1.1 Arial, sans-serif;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+}
+.scene-text-final { top: 42px; transform: rotate(-25deg); }
+
+.scene-object {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+  offset-distance: 100%;
+  offset-rotate: 0deg;
+}
+
+.scene-object:focus-visible { outline: 2px solid #172113; outline-offset: 3px; }
+.scene-object .object-art {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.scene-ball {
+  width: 40px;
+  height: 40px;
+  offset-path: path("M 230 85 C 190 83 163 98 159 120 C 156 133 153 146 155 158");
+}
+.scene-brick {
+  width: 44px;
+  height: 47px;
+  offset-path: path("M 220 193 C 130 215 35 207 20 174 C 0 135 0 77 18 55 C 37 28 82 30 110 33 C 156 39 174 92 166 133 C 162 155 145 165 121 164");
+}
+.brick-art {
+  background: url("../images/flexbox-var2/box.png") -128px -180px / 250px 250px no-repeat;
+}
+
+.flex-scene:is(:hover, :focus-within) .scene-boy-first { opacity: 0; }
+.flex-scene:is(:hover, :focus-within) .scene-boy-search { opacity: 1; }
+.flex-scene:is(:hover, :focus-within) .scene-text-hover { opacity: 1; }
+.flex-scene:is(:hover, :focus-within) .scene-object {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  animation: object-arrive 2s ease-out both;
+}
+.flex-scene:is(:hover, :focus-within) .scene-brick { animation-duration: 2.6s; }
+
+.flex-scene:not(:has(.scene-object:active)):has(.scene-object:is(:hover, :focus-visible)) .object-art {
+  animation: object-spin .8s linear infinite;
+}
+
+.flex-scene:has(.scene-object:active) { animation: final-shake .3s ease-in-out infinite alternate; }
+.flex-scene:has(.scene-object:active) .scene-boy-search,
+.flex-scene:has(.scene-object:active) .scene-text-hover { opacity: 0; }
+.flex-scene:has(.scene-object:active) .scene-ball { opacity: 0; }
+.flex-scene:has(.scene-object:active) .scene-boy-fall { opacity: 1; animation: boy-fall .45s ease-out both; }
+.flex-scene:has(.scene-object:active) .scene-text-final { opacity: 1; }
+.flex-scene:has(.scene-object:active) .scene-brick {
+  opacity: 1;
+  visibility: visible;
+  offset-path: path("M 121 164 C 106 146 104 111 114 116 C 127 121 136 134 139 122 C 143 107 135 89 144 92 C 159 95 166 110 169 95 C 172 79 168 67 180 69 C 194 77 190 56 200 54 C 211 45 225 40 239 37");
+  animation: brick-fly 1.5s ease-in forwards;
+}
+.flex-scene:has(.scene-object:active) .object-art { animation: none; }
+
+@keyframes object-arrive {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+@keyframes object-spin { to { transform: rotate(360deg); } }
+@keyframes boy-fall {
+  from { transform: translate(35px, -10px) rotate(-25deg); }
+  to { transform: translate(0, 0) rotate(0); }
+}
+@keyframes brick-fly {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+@keyframes final-shake {
+  from { transform: translateY(-2px); }
+  to { transform: translateY(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flex-scene, .flex-scene * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

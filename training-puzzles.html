@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шахматные задачи — Шахматюги</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <script src="assets/data/training.js" defer></script>
+  <script src="assets/js/training.js?v=9" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержимому</a>
+  <header>
+    <div class="header-row">
+      <p class="site-name" tabindex="-1"><span class="css-logo" aria-hidden="true"><span class="logo-crown"></span></span>Шахматюги</p>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span class="burger-icon" aria-hidden="true"></span>Меню</button>
+    </div>
+    <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="news.html">Новости</a>
+      <a href="tournaments.html">Турниры</a>
+      <a href="training.html" aria-current="location">Обучение</a>
+      <a href="tasks.html">Задания</a>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <a href="training.html">К разделу «Обучение»</a>
+    <h1>Шахматные задачи</h1>
+    <p>Выберите позицию, найдите продолжение и откройте решение для сравнения. Доску Lichess можно использовать для самостоятельного анализа.</p>
+    <div class="training-controls">
+      <label for="puzzle-select">Задача</label>
+      <select id="puzzle-select">
+        <optgroup label="Элементарный мат">
+          <option value="1">Задача № 1 — ход белых</option>
+          <option value="2">Задача № 2 — ход чёрных</option>
+          <option value="3">Задача № 3 — ход белых</option>
+          <option value="5">Задача № 5 — ход белых</option>
+          <option value="6">Задача № 6 — ход белых</option>
+          <option value="7">Задача № 7 — ход чёрных</option>
+          <option value="8">Задача № 8 — ход белых</option>
+          <option value="9">Задача № 9 — ход белых</option>
+          <option value="10">Задача № 10 — ход чёрных</option>
+          <option value="11">Задача № 11 — ход белых</option>
+          <option value="12">Задача № 12 — ход белых</option>
+          <option value="13">Задача № 13 — ход чёрных</option>
+          <option value="14">Задача № 14 — ход белых</option>
+          <option value="15">Задача № 15 — ход белых</option>
+        </optgroup>
+        <optgroup label="Тактика">
+          <option value="16">Задача № 16 — ход белых</option>
+          <option value="17">Задача № 17 — ход белых</option>
+          <option value="18">Задача № 18 — ход белых</option>
+          <option value="19">Задача № 19 — ход белых</option>
+          <option value="20">Задача № 20 — ход белых</option>
+        </optgroup>
+        <optgroup label="Цугцванг">
+          <option value="21">Задача № 21 — ход белых</option>
+          <option value="22">Задача № 22 — ход белых</option>
+          <option value="23">Задача № 23 — ход белых</option>
+        </optgroup>
+      </select>
+      <div class="puzzle-navigation"><button id="puzzle-prev" type="button" disabled>Предыдущая</button><button id="puzzle-next" type="button">Следующая</button></div>
+    </div>
+    <section id="puzzle-view" data-training="puzzles" aria-labelledby="puzzle-heading">
+      <h2 id="puzzle-heading">Задача № 1. Элементарный мат</h2>
+      <p id="puzzle-goal">Ход белых. Найдите мат в 1 ход.</p>
+      <iframe id="puzzle-board" class="lichess-frame analysis-frame" src="https://lichess.org/embed/analysis?fen=8%2F1K6%2F7B%2F2k5%2F2Pp4%2F3P4%2F8%2Fq7_w_-_-_0_1&amp;color=white&amp;theme=brown&amp;bg=light" title="Анализ позиции задачи № 1" loading="lazy" allowfullscreen></iframe>
+      <details id="puzzle-solution">
+        <summary>Показать решение</summary>
+        <p id="solution-line" class="solution-line">1. Bf8#</p>
+        <p class="embed-note">Обозначения: K — король, Q — ферзь, R — ладья, B — слон, N — конь. Знак + означает шах, # — мат.</p>
+      </details>
+      <p><a id="puzzle-external" href="https://lichess.org/analysis/8/1K6/7B/2k5/2Pp4/3P4/8/q7_w_-_-_0_1" target="_blank" rel="noopener noreferrer">Открыть позицию на Lichess</a></p>
+    </section>
+    <noscript><p>Для выбора другой задачи включите JavaScript. Первая позиция и её решение доступны выше.</p></noscript>
+  </main>
+  <footer>Шахматюги · Учебный проект</footer>
+  <a class="back-to-top" href="#page-top" aria-label="Вернуться в начало страницы">Наверх</a>
+</body>
+</html>
