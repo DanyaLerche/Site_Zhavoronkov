@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Задание 7. Слова — Шахматюги</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/words.css?v=4">
+  <script src="assets/js/words.js?v=4" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body id="page-top">
+  <a class="skip-link" href="#main-content">К содержимому</a>
+  <header>
+    <div class="header-row">
+      <p class="site-name" tabindex="-1"><span class="css-logo" aria-hidden="true"><span class="logo-crown"></span></span>Шахматюги</p>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span class="burger-icon" aria-hidden="true"></span>Меню</button>
+    </div>
+    <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="news.html">Новости</a>
+      <a href="tournaments.html">Турниры</a>
+      <a href="training.html">Обучение</a>
+      <a href="tasks.html" aria-current="location">Задания</a>
+    </nav>
+  </header>
+  <main class="words-page" id="main-content" tabindex="-1">
+    <h1>Задание 7. Слова</h1>
+    <p>Вариант 3. Введите слова и числа через дефис и нажмите «Разобрать».</p>
+    <p>Перетаскивайте элементы из блока 2 в блок 1 и обратно. Нажмите на элемент в блоке 1, чтобы добавить слово в блок 3. Внутри полей элементы можно двигать.</p>
+    <section class="words-result" aria-labelledby="result-heading">
+      <h2 id="result-heading">Блок 3. Выбранные слова</h2>
+      <div id="words-output" aria-live="polite"></div>
+    </section>
+    <div class="words-layout">
+      <section aria-labelledby="source-heading">
+        <h2 id="source-heading">Блок 2. Слова</h2>
+        <div id="words-source" class="words-field" role="group" aria-label="Отсортированные слова"></div>
+      </section>
+      <section aria-labelledby="target-heading">
+        <form id="words-form">
+          <label for="words-input">Строка для разбора</label>
+          <div class="words-input-row">
+            <input id="words-input" value="лес - бочка - 20 - бык - крик - 3 - Бок" required>
+            <button type="submit">Разобрать</button>
+          </div>
+        </form>
+        <p id="words-message" role="status"></p>
+        <h2 id="target-heading">Блок 1. Поле переноса</h2>
+        <div id="words-target" class="words-field" role="group" aria-label="Поле свободного размещения"></div>
+      </section>
+    </div>
+    <p>Выполнил Жаворонков Д.П., студент 3 группы.</p>
+    <a href="tasks.html">К списку заданий</a>
+  </main>
+  <footer>Шахматюги · Учебный проект</footer>
+  <a class="back-to-top" href="#page-top" aria-label="Вернуться в начало страницы">Наверх</a>
+</body>
+</html>
