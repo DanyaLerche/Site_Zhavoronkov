@@ -4,7 +4,7 @@ const wordsSource = document.querySelector('#words-source');
 const wordsTarget = document.querySelector('#words-target');
 const wordsOutput = document.querySelector('#words-output');
 const wordsMessage = document.querySelector('#words-message');
-let words = {}; // Ассоциативный массив: ключ -> данные элемента.
+let words = {};
 let initialColor = '';
 let drag = null;
 
@@ -12,7 +12,6 @@ function randomColor() {
   return `hsl(${Math.floor(Math.random() * 360)} 65% 78%)`;
 }
 
-// Сначала строчные, затем заглавные, затем числа.
 function parseWords(text) {
   const parts = text.split(/[-–—]/).map(word => word.trim()).filter(Boolean);
   const lower = [], upper = [], numbers = [];
@@ -22,6 +21,7 @@ function parseWords(text) {
       (word[0] === word[0].toLocaleLowerCase() ? lower : upper).push(word);
     } else throw new Error('Начинайте слова с буквы; числа вводите без знака. Разделитель — дефис.');
   }
+
   lower.sort((a, b) => a.localeCompare(b, 'ru'));
   upper.sort((a, b) => a.localeCompare(b, 'ru'));
   numbers.sort((a, b) => Number(a.replace(',', '.')) - Number(b.replace(',', '.')));
@@ -41,7 +41,6 @@ function place(item, x, y) {
   item.style.top = `${Math.max(0, Math.min(y, field.clientHeight - item.offsetHeight))}px`;
 }
 
-// Возвращённые элементы занимают места в исходном порядке.
 function sortSource() {
   const items = Object.values(words).filter(word => word.element.parentElement === wordsSource);
   let y = 8;
@@ -101,7 +100,6 @@ wordsForm.addEventListener('submit', event => {
     item.textContent = `${key} ${value}`;
     item.title = `${key} ${value}`;
     item.style.background = initialColor;
-    // Цвет результата хранится отдельно от изменяемого фона элемента.
     const textColor = `hsl(${Math.floor(Math.random() * 360)} 75% 35%)`;
     words[key] = { value, element: item, color: initialColor, textColor };
     wordsSource.append(item);
@@ -112,7 +110,6 @@ wordsForm.addEventListener('submit', event => {
   wordsMessage.textContent = `Элементов: ${Object.keys(words).length}.`;
 });
 
-// Pointer Events работают с мышью и касанием; перемещаем сам элемент.
 function startDrag(event) {
   if (event.button !== 0 || drag) return;
   event.preventDefault();
@@ -140,7 +137,10 @@ function endDrag(event) {
   item.style.width = '';
   place(item, x, y);
   if (event.type !== 'pointercancel') {
-    if (!moved) showWord(item);
+    if (!moved) {
+      showWord(item);
+    }
+
     else {
       const target = [wordsSource, wordsTarget].find(zone => {
         const rect = zone.getBoundingClientRect();
@@ -151,6 +151,7 @@ function endDrag(event) {
         transfer(item, target, event.clientX - rect.left - target.clientLeft - drag.dx,
           event.clientY - rect.top - target.clientTop - drag.dy);
       }
+
     }
   }
   drag = null;

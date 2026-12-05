@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Курсовая — Шахматюги</title>
+  <link rel="stylesheet" href="assets/css/coursework.css?v=ui-2">
+  <script src="assets/js/coursework/drawing.js?v=pong-table-1" defer></script>
+  <script src="assets/js/coursework/games.js?v=pointer-only-1" defer></script>
+  <script src="assets/js/coursework/app.js?v=pointer-only-1" defer></script>
+</head>
+<body id="page-top">
+  <main class="sports-page" id="main-content">
+    <div class="sports-topbar">
+      <h1>Игры с мячом</h1>
+    </div>
+    <form id="sports-login" class="sports-login">
+      <label for="sports-name">Имя игрока</label>
+      <input id="sports-name" maxlength="24" required autocomplete="nickname" placeholder="Как вас зовут?">
+      <button type="submit">Войти</button>
+      <small>Профиль без пароля. Рекорды сохраняются до закрытия этой вкладки.</small>
+    </form>
+    <div id="sports-profile" hidden><span id="sports-greeting"></span> <button id="sports-open-profile" type="button">Профиль</button></div>
+    <p id="sports-storage" role="status"></p>
+    <div id="sports-app" hidden>
+      <div class="sports-toolbar">
+      <div id="sports-games" class="sports-games" role="group" aria-label="Выбор игры"></div>
+      <div class="sports-settings">
+        <label for="sports-level">Сложность</label>
+        <select id="sports-level"><option value="0">Лёгкая</option><option value="1">Средняя</option><option value="2">Сложная</option></select>
+        <button id="sports-pause" type="button" disabled>Пауза</button>
+      </div>
+      </div>
+      <div class="sports-score"><span>Очки <strong id="sports-score">0</strong></span><span>Время <strong id="sports-time">60</strong> с</span><span id="sports-extra"></span></div>
+      <div class="sports-stage">
+        <canvas id="sports-canvas" width="900" height="460" tabindex="0" aria-label="Игровое поле. Правила под игрой.">Для игры нужен браузер с поддержкой Canvas.</canvas>
+        <div id="sports-overlay" class="sports-overlay">
+          <h2 id="sports-overlay-title">Пенальти</h2>
+          <button id="sports-start" type="button">Начать раунд</button>
+        </div>
+      </div>
+      <p id="sports-message" role="status">Выберите игру и начните раунд.</p>
+      <section class="sports-instructions" aria-labelledby="sports-rules-title"><h2 id="sports-rules-title">Как играть</h2><p id="sports-rules"></p></section>
+    </div>
+    <dialog id="sports-profile-dialog">
+      <h2>Профиль игрока</h2>
+      <p id="sports-profile-name"></p>
+      <h3>Мои рекорды</h3>
+      <ul id="sports-records" class="sports-records"></ul>
+      <p><a href="assets/images/coursework/licenses.html" target="_blank" rel="noopener">Лицензии графики</a></p>
+      <button id="sports-logout" type="button">Сменить игрока</button>
+      <button id="sports-close-profile" type="button">Закрыть</button>
+    </dialog>
+  </main>
+</body>
+</html>

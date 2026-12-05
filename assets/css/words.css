@@ -1,7 +1,7 @@
 .words-layout {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
-  gap: 24px;
+  gap: 20px;
 }
 
 .words-page h2 {
@@ -67,8 +67,7 @@
 .word-item {
   position: absolute;
   box-sizing: border-box;
-  width: max-content;
-  max-width: calc(100% - 24px);
+  width: 100px;
   min-height: 38px;
   padding: 4px 12px 4px 26px;
   border: 3px solid transparent;
@@ -100,4 +99,9 @@
     min-height: 320px;
   }
 
+  #words-source{
+    display: flex;
+    justify-content: center;
+    align-items: end;
+  }
 }
