@@ -1,4 +1,3 @@
-// Размер зависит от ширины самого плеера, включая узкие окна на ПК.
 const championshipBoard = document.querySelector('#championship-board');
 function resizeChampionshipBoard() {
   const width = championshipBoard.clientWidth;

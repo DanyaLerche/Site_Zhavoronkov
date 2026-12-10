@@ -1,9 +1,7 @@
-/* Только выбор материала: доску и шахматные правила предоставляет Lichess. */
 (() => {
   const gameSelect = document.querySelector('#game-select');
   if (gameSelect) {
     const gameBoard = document.querySelector('#game-board');
-    // Lichess переносит ходы вниз при ширине плеера до 450 px.
     function resizePlayer() {
       const width = gameBoard.clientWidth;
       gameBoard.style.height = `${Math.ceil(width <= 450

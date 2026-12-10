@@ -1,4 +1,3 @@
-// Общие элементы сайта: раскрытие мобильного меню и возврат наверх.
 const siteHeader = document.querySelector('header');
 const menuButton = document.querySelector('.menu-toggle');
 const mainNav = document.querySelector('#main-nav');
@@ -36,7 +35,6 @@ window.addEventListener('resize', () => {
   if (window.innerWidth > 700) closeMenu();
 });
 
-// Ссылка работает и без JavaScript; при активации также возвращаем фокус.
 document.querySelector('.back-to-top').addEventListener('click', () => {
   closeMenu();
   document.querySelector('.site-name').focus({ preventScroll: true });
