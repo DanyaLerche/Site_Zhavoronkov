@@ -114,7 +114,9 @@ function createPenaltyAbilities() {
   for (const ability of SportsGames.penalty.abilities) {
     const row = document.createElement('div');
     row.dataset.ability = ability.id;
-    row.append(ability.name + ': ');
+    const label = document.createElement('span');
+    label.textContent = ability.name + ': ';
+    row.append(label);
     for (const letter of [...ability.keys[SportsGames.penalty.level], 'колёсико']) {
       const key = document.createElement('kbd');
       key.textContent = letter;
@@ -140,7 +142,7 @@ function showPenaltyAbilities() {
         (index < 3 && (game.prepared === id || (keys.startsWith(game.combo) && index < game.combo.length)));
       key.classList.toggle('is-entered', entered);
     });
-    row.querySelector('span').textContent = ' × ' + game.uses[id];
+    row.lastElementChild.textContent = ' × ' + game.uses[id];
   }
   const active = game.abilities.find((ability) => ability.id === (effect || game.prepared));
   const status = game.shot ? 'действует' : game.effect ? 'готово к удару' : 'нажмите колёсико над полем';
@@ -410,8 +412,8 @@ function toggleSportsPause() {
   SportsGames.penalty.combo = '';
   sportsPause.textContent = sportsPaused ? 'Продолжить' : 'Пауза';
   showKeeperInput();
-  if (!sportsPaused && sportsId === 'keeper') {
-    keeperInput.focus({ preventScroll: true });
+  if (!sportsPaused) {
+    (sportsId === 'keeper' ? keeperInput : sportsCanvas).focus({ preventScroll: true });
   }
 }
 
@@ -647,5 +649,15 @@ document.querySelector('#sports-open-profile').addEventListener('click', () => {
   showSportsRecords();
   showRanking();
   sportsDialog.showModal();
+});
+document.querySelector('#sports-clear-ranking').addEventListener('click', () => {
+  const message = 'Удалить рекорды всех игроков этой вкладки во всех играх на всех сложностях? Имена сохранятся.';
+  if (!window.confirm(message)) return;
+  for (const player of sportsData.profiles) {
+    player.records = {};
+  }
+  saveSportsData();
+  showSportsRecords();
+  showRanking();
 });
 document.querySelector('#sports-close-profile').addEventListener('click', () => sportsDialog.close());

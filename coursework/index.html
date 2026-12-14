@@ -4,16 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Курсовая — Шахматюги</title>
+    <meta name="description" content="Три футбольные игры в браузере. Пробейте пенальти, отработайте передачи вдвоём и попробуйте защитить ворота." />
+    <link rel="icon" type="image/png" href="images/football-ball.png" />
     <link rel="preload" as="image" href="images/goal-burst.svg" />
-    <link rel="stylesheet" href="css/coursework.css?v=coursework-simplified-1" />
+    <link rel="stylesheet" href="css/coursework.css?v=fit-2" />
     <script src="js/drawing.js?v=coursework-simplified-1" defer></script>
     <script src="js/games.js?v=ranking-1" defer></script>
-    <script src="js/app.js?v=ranking-1" defer></script>
+    <script src="js/app.js?v=resume-1" defer></script>
   </head>
   <body id="page-top">
     <main class="sports-page" id="main-content">
       <div class="sports-topbar">
         <h1>Футбольные игры</h1>
+        <div id="sports-profile" hidden>
+          <span id="sports-greeting"></span>
+          <button id="sports-open-profile" type="button">Профиль</button>
+        </div>
       </div>
       <form id="sports-login" class="sports-login">
         <label for="sports-name">Имя игрока</label>
@@ -27,10 +33,6 @@
         <button type="submit">Войти</button>
         <small>Профиль без пароля. Рекорды сохраняются до закрытия этой вкладки.</small>
       </form>
-      <div id="sports-profile" hidden>
-        <span id="sports-greeting"></span>
-        <button id="sports-open-profile" type="button">Профиль</button>
-      </div>
       <p id="sports-storage" role="status"></p>
       <div id="sports-app" hidden>
         <div class="sports-toolbar">
@@ -112,11 +114,13 @@
         <p id="ranking-game"></p>
         <ol id="sports-ranking"></ol>
         <p>
+          <a href="../index.html">На главную</a> ·
           <a href="images/licenses.html" target="_blank" rel="noopener"
             >Лицензии графики</a
           >
         </p>
         <button id="sports-logout" type="button">Сменить игрока</button>
+        <button id="sports-clear-ranking" type="button">Очистить рейтинг</button>
         <button id="sports-close-profile" type="button">Закрыть</button>
       </dialog>
     </main>
