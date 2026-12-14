@@ -353,7 +353,7 @@ summary {
   aspect-ratio: 1400 / 980;
   display: grid;
   place-items: center;
-  background: url('../images/coursework/goal-burst.svg') center / contain no-repeat;
+  background: url('../images/goal-burst.svg') center / contain no-repeat;
   color: #ffdf45;
   font:
     900 clamp(24px, 6vw, 58px) Arial,

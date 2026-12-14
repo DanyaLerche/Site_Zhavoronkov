@@ -5,6 +5,7 @@ const sportsLogin = document.querySelector('#sports-login');
 const sportsApp = document.querySelector('#sports-app');
 const sportsProfile = document.querySelector('#sports-profile');
 const sportsLevel = document.querySelector('#sports-level');
+const teacherMode = document.querySelector('#teacher-mode');
 const sportsStart = document.querySelector('#sports-start');
 const sportsPause = document.querySelector('#sports-pause');
 let sportsPower = 0;
@@ -39,6 +40,7 @@ let sportsPaused = false;
 let sportsScore = 0;
 let sportsRoundLevel = 0;
 let sportsTime = 60;
+let teacherRound = false;
 let sportsCharge = null;
 let sportsChargeKey = '';
 let sportsLastFrame = 0;
@@ -303,7 +305,8 @@ function resetSportsRound() {
   sportsApi.resetPower();
   sportsScore = 0;
   sportsApi.point(0);
-  sportsTime = [60, 45, 30][sportsRoundLevel];
+  teacherRound = teacherMode.checked;
+  sportsTime = teacherRound ? 200 : [60, 45, 30][sportsRoundLevel];
   document.querySelector('#sports-time').textContent = sportsTime;
   sportsMessage.textContent = '';
 }
@@ -335,6 +338,7 @@ for (const [id, game] of Object.entries(SportsGames)) {
   document.querySelector('#sports-games').append(button);
 }
 sportsLevel.addEventListener('change', () => selectSportsGame(sportsId));
+teacherMode.addEventListener('change', () => selectSportsGame(sportsId));
 
 function startSportsRound() {
   if (!sportsUser) return;
@@ -357,7 +361,7 @@ function finishSportsRound() {
   sportsCharge = null;
   sportsPause.disabled = true;
   sportsPause.textContent = 'Пауза';
-  if (sportsUser) {
+  if (sportsUser && !teacherRound) {
     const key = `${sportsId}_${sportsRoundLevel}`;
     sportsUser.records[key] = Math.max(sportsUser.records[key] || 0, sportsScore);
     saveSportsData();

@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Курсовая — Шахматюги</title>
-    <link rel="preload" as="image" href="assets/images/coursework/goal-burst.svg" />
-    <link rel="stylesheet" href="assets/css/coursework.css?v=coursework-simplified-1" />
-    <script src="assets/js/coursework/drawing.js?v=coursework-simplified-1" defer></script>
-    <script src="assets/js/coursework/games.js?v=coursework-simplified-1" defer></script>
-    <script src="assets/js/coursework/app.js?v=coursework-simplified-1" defer></script>
+    <link rel="preload" as="image" href="images/goal-burst.svg" />
+    <link rel="stylesheet" href="css/coursework.css?v=coursework-simplified-1" />
+    <script src="js/drawing.js?v=coursework-simplified-1" defer></script>
+    <script src="js/games.js?v=coursework-simplified-1" defer></script>
+    <script src="js/app.js?v=teacher-1" defer></script>
   </head>
   <body id="page-top">
     <main class="sports-page" id="main-content">
@@ -47,6 +47,10 @@
               <option value="1">Средняя</option>
               <option value="2">Сложная</option>
             </select>
+            <label title="200 секунд на раунд без записи рекордов">
+              <input id="teacher-mode" type="checkbox" autocomplete="off" />
+              Режим преподавателя
+            </label>
             <button id="sports-pause" type="button" disabled>Пауза</button>
           </div>
         </div>
@@ -105,7 +109,7 @@
         <h3>Мои рекорды</h3>
         <ul id="sports-records" class="sports-records"></ul>
         <p>
-          <a href="assets/images/coursework/licenses.html" target="_blank" rel="noopener"
+          <a href="images/licenses.html" target="_blank" rel="noopener"
             >Лицензии графики</a
           >
         </p>

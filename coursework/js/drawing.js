@@ -23,7 +23,7 @@ const SportsDraw = {
               resolve();
             };
             image.onerror = () => reject(new Error(file));
-            image.src = `assets/images/coursework/${file}?v=2`;
+            image.src = `images/${file}?v=2`;
           })
       )
     );
