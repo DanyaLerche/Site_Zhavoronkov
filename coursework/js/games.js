@@ -13,7 +13,8 @@ const SportsGames = {
     reset(level) {
       this.level = level;
       this.aimPoint = { x: 450, y: 170 };
-      this.keeper = 450;
+      this.keeperPhase = Math.random() * 2 * Math.PI;
+      this.keeper = 450 + Math.sin(this.keeperPhase) * 80;
       this.keeperY = 166;
       this.dive = null;
       this.shot = null;
@@ -91,7 +92,8 @@ const SportsGames = {
       if (!this.shot) {
         if (this.wait === 0) {
           this.dive = null;
-          const goalX = 450 + Math.sin(this.clock * (1 + this.level * 0.4)) * 80;
+          const phase = this.keeperPhase + this.clock * (1 + this.level * 0.4);
+          const goalX = 450 + Math.sin(phase) * 80;
           this.keeper += (goalX - this.keeper) * Math.min(1, dt * 3);
           this.keeperY += (166 - this.keeperY) * Math.min(1, dt * 6);
         }

@@ -233,6 +233,34 @@ function showSportsRecords() {
   }
 }
 
+function showRanking() {
+  const level = Number(sportsLevel.value);
+  const key = `${sportsId}_${level}`;
+  document.querySelector('#ranking-game').textContent =
+    `${SportsGames[sportsId].name} · ${sportsLevels[level]} сложность`;
+
+  const players = sportsData.profiles
+    .filter(player => player.records[key] !== undefined)
+    .sort((a, b) => b.records[key] - a.records[key]);
+  const list = document.querySelector('#sports-ranking');
+  list.replaceChildren();
+  if (!players.length) {
+    document.querySelector('#ranking-game').textContent += ' — пока нет результатов';
+  }
+  players.forEach((player, index) => {
+    const row = document.createElement('li');
+    const score = player.records[key];
+    if (index && players[index - 1].records[key] === score) {
+      row.value = list.lastElementChild.value;
+    } else {
+      row.value = index + 1;
+    }
+    row.textContent = `${player.name} — ${score}`;
+    if (player === sportsUser) row.style.fontWeight = 'bold';
+    list.append(row);
+  });
+}
+
 function showSportsProfile() {
   sportsUser = sportsData.profiles.find((p) => p.name === sportsData.active) || null;
   sportsLogin.hidden = Boolean(sportsUser);
@@ -617,6 +645,7 @@ document.querySelector('#sports-open-profile').addEventListener('click', () => {
     toggleSportsPause();
   }
   showSportsRecords();
+  showRanking();
   sportsDialog.showModal();
 });
 document.querySelector('#sports-close-profile').addEventListener('click', () => sportsDialog.close());
